@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QR FileDrop &mdash; Receive</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Receive with camera</h1>
+    <p>Point your camera at the sender's screen and hold steady until it's done.</p>
+  </header>
+  <main>
+    <div class="card">
+      <button id="start-btn">Start camera</button>
+      <p id="camera-error" class="subtext hidden"></p>
+    </div>
+
+    <div id="scan-card" class="card hidden">
+      <video id="camera-preview" autoplay playsinline muted></video>
+      <div class="progress-bar" id="progress-bar" style="margin-top:14px;"><div id="progress-fill"></div></div>
+      <div class="status-line" style="margin-top:6px;">
+        <span id="progress-text">Waiting for first frame&hellip;</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <button id="restart-btn" class="secondary" style="margin-top:12px;">Restart</button>
+    </div>
+
+    <div id="done-card" class="card hidden">
+      <p id="done-text" class="subtext"></p>
+      <a id="save-link" class="button" download>Save file</a>
+    </div>
+  </main>
+  <footer>Decoded entirely on this device &mdash; nothing is uploaded.</footer>
+
+  <script src="js/vendor/jsQR.js"></script>
+  <script src="js/protocol.js"></script>
+  <script src="js/receive.js"></script>
+</body>
+</html>

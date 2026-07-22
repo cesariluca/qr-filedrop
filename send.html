@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QR FileDrop &mdash; Send</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Send a file</h1>
+    <p>Pick a file, then point your iPhone's camera at this screen on the Receive page.</p>
+  </header>
+  <main>
+    <div class="card">
+      <label class="button" for="file-input">Choose file&hellip;</label>
+      <input id="file-input" type="file" class="hidden" />
+      <p id="file-info" class="subtext">No file selected.</p>
+    </div>
+
+    <div id="player-card" class="card hidden">
+      <div class="qr-stage">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+      <div class="status-line" style="margin-top:12px;">
+        <span id="frame-status">Frame 0 / 0</span>
+        <span id="loop-status">Loop 0</span>
+      </div>
+      <div class="controls-row" style="margin-top:12px;">
+        <label><span>Bytes per QR frame</span><span id="chunk-size-label">700</span></label>
+        <input id="chunk-size" type="range" min="300" max="1200" step="50" value="700" />
+        <label><span>Frame interval (ms)</span><span id="interval-label">150</span></label>
+        <input id="frame-interval" type="range" min="80" max="500" step="10" value="150" />
+      </div>
+      <p class="subtext" id="tuning-hint">
+        Smaller frames scan more reliably at a distance; a slower interval helps on older phones.
+        If the receiver's progress stalls, increase the interval or decrease bytes per frame.
+      </p>
+      <button id="stop-btn" class="secondary" style="margin-top:8px;">Stop</button>
+    </div>
+  </main>
+  <footer>Everything stays on this device &mdash; the file is never uploaded.</footer>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/protocol.js"></script>
+  <script src="js/send.js"></script>
+</body>
+</html>
